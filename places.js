@@ -573,7 +573,7 @@ window.PLACES = [
  {
   "id": "kira-no-yu-64b6ec",
   "cat": "onsen",
-  "img": "",
+  "img": "img/kira-no-yu.jpg",
   "lat": 42.807897,
   "lng": 140.6851665,
   "url": "https://www.google.com/maps/place/Kiranoyu+Spa+Niseko+station/@42.807897,140.6851665,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0aae59aaa96a59:0xa6e04a284abc1cfa!8m2!3d42.807897!4d140.6851665!16s%2Fg%2F1td2z7qb",
@@ -586,12 +586,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 136-44-1100",
   "short": "Local bath by Niseko Station",
+  "credit": {
+   "by": "Soica2001",
+   "src": "https://commons.wikimedia.org/wiki/File:Niseko_ekimae_onsen_Kiranoyu.JPG",
+   "license": "Public domain"
+  },
   "extras": []
  },
  {
   "id": "goshiki-onsen-171fa1",
   "cat": "onsen",
-  "img": "",
+  "img": "img/goshiki-onsen.jpg",
   "lat": 42.8738257,
   "lng": 140.6374203,
   "url": "https://www.google.com/maps/place/Niseko+Goshiki+Onsen+Hotel/@42.8738257,140.6374203,17z/data=!3m1!4b1!4m9!3m8!1s0x5f0aa531cf3222e7:0xdd96fb44b6264a87!5m2!4m1!1i2!8m2!3d42.8738257!4d140.6374203!16s%2Fg%2F1233lvjn",
@@ -604,6 +609,11 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 136-58-2707",
   "short": "Mountain onsen, snowy outdoor baths",
+  "credit": {
+   "by": "Soica2001",
+   "src": "https://commons.wikimedia.org/wiki/File:Goshiki_spa_roten.JPG",
+   "license": "Public domain"
+  },
   "extras": []
  },
  {
@@ -645,7 +655,7 @@ window.PLACES = [
  {
   "id": "kyogoku-onsen-84d6d8",
   "cat": "onsen",
-  "img": "",
+  "img": "img/kyogoku-onsen.jpg",
   "lat": 42.859629,
   "lng": 140.87343,
   "url": "https://www.google.com/maps/place/Kyogoku+Hot+springs+and+Community+Center/@42.859629,140.87343,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0ab69ee031a93f:0x1df0fda07e4fe26!8m2!3d42.859629!4d140.87343!16s%2Fg%2F122qs23l",
@@ -658,12 +668,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 136-42-2120",
   "short": "Town onsen below Mt. Yotei",
+  "credit": {
+   "by": "Soica2001",
+   "src": "https://commons.wikimedia.org/wiki/File:Kyogoku_spa_2011.JPG",
+   "license": "Public domain"
+  },
   "extras": []
  },
  {
   "id": "hoheikyo-onsen-fc43b4",
   "cat": "onsen",
-  "img": "",
+  "img": "img/hoheikyo-onsen.jpg",
   "lat": 42.9497289,
   "lng": 141.1563956,
   "url": "https://www.google.com/maps/place/H%C5%8Dheiky%C5%8D+Onsen+(Hot+Springs)/@42.9497289,141.1563956,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0ad20b30995cef:0x7025179c32b45b63!8m2!3d42.9497289!4d141.1563956!16s%2Fg%2F121ngp92",
@@ -676,12 +691,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 11-598-2410",
   "short": "Big outdoor baths near Jozankei",
+  "credit": {
+   "by": "Soica2001",
+   "src": "https://commons.wikimedia.org/wiki/File:Hoheikyo_spa_roten.JPG",
+   "license": "Public domain"
+  },
   "extras": []
  },
  {
   "id": "daiichi-takimotokan-bb6ef2",
   "cat": "onsen",
-  "img": "",
+  "img": "img/daiichi-takimotokan.jpg",
   "lat": 42.4947467,
   "lng": 141.1445139,
   "url": "https://www.google.com/maps/place/%E7%AC%AC%E4%B8%80%E6%BB%9D%E6%9C%AC%E9%A4%A8/@42.4947467,141.1445139,17z/data=!4m9!3m8!1s0x5f7566c3c3930f51:0x11fe10eb3ae0f278!5m2!4m1!1i2!8m2!3d42.4947467!4d141.1445139!16s%2Fg%2F11cls6dr2d",
@@ -694,12 +714,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 143-84-2111",
   "short": "Noboribetsu's big bathhouse",
+  "credit": {
+   "by": "Jiashiang",
+   "src": "https://commons.wikimedia.org/wiki/File:Dai-ichi_Takimotokan.jpg",
+   "license": "CC BY 2.0"
+  },
   "extras": []
  },
  {
   "id": "kiroro-d1a34e",
   "cat": "ski",
-  "img": "",
+  "img": "img/kiroro.jpg",
   "lat": 43.0677043,
   "lng": 140.9895954,
   "url": "https://www.google.com/maps/place/Kiroro+Resort/@43.0677043,140.9895954,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0adb5f17e5e8f1:0x69548933b322be75!8m2!3d43.0677043!4d140.9895954!16s%2Fg%2F12215g57",
@@ -712,12 +737,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 135-34-7171",
   "short": "Deep snow, fewer people",
+  "credit": {
+   "by": "星組背番号10",
+   "src": "https://commons.wikimedia.org/wiki/File:Kiroro_Resort.JPG",
+   "license": "CC BY-SA 3.0"
+  },
   "extras": []
  },
  {
   "id": "sapporo-kokusai-7e2b34",
   "cat": "ski",
-  "img": "",
+  "img": "img/sapporo-kokusai.jpg",
   "lat": 43.0722253,
   "lng": 141.0827825,
   "url": "https://www.google.com/maps/place/Sapporo+Kokusai+Ski+Resort/@43.0722253,141.0827825,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0adbce3e252739:0xeab3b0f2ca4ec210!8m2!3d43.0722253!4d141.0827825!16s%2Fg%2F12241068",
@@ -730,12 +760,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 11-598-4511",
   "short": "Sapporo locals' powder hill",
+  "credit": {
+   "by": "Rsa",
+   "src": "https://commons.wikimedia.org/wiki/File:Sapporo-kokusai_Ski_Area_20160226.jpg",
+   "license": "CC BY-SA 3.0"
+  },
   "extras": []
  },
  {
   "id": "sapporo-teine-a167b2",
   "cat": "ski",
-  "img": "",
+  "img": "img/sapporo-teine.jpg",
   "lat": 43.0760491,
   "lng": 141.1955468,
   "url": "https://www.google.com/maps/place/Sapporo+Teine+Ski+Area/data=!4m7!3m6!1s0x5f0ad877c4c85785:0x9133d5952998f467!8m2!3d43.0760491!4d141.1955468!16s%2Fg%2F11c2pjw_1t!19sChIJhVfIxHfYCl8RZ_SYKZXVM5E",
@@ -748,12 +783,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 11-682-6000",
   "short": "Olympic slopes above Sapporo",
+  "credit": {
+   "by": "MIKI Yoshihito",
+   "src": "https://commons.wikimedia.org/wiki/File:SAKURAKO_-_Go_skiing!_(30587042713).jpg",
+   "license": "CC BY 2.0"
+  },
   "extras": []
  },
  {
   "id": "otaru-tenguyama-0787c2",
   "cat": "ski",
-  "img": "",
+  "img": "img/otaru-tenguyama.jpg",
   "lat": 43.1776081,
   "lng": 140.9752401,
   "url": "https://www.google.com/maps/place/Tenguyama+Ropeway+Base+Station/data=!4m7!3m6!1s0x5f0ae0c2af8f9435:0xb58329d8b636bafe!8m2!3d43.1776081!4d140.9752401!16s%2Fg%2F121b76ly!19sChIJNZSPr8LgCl8R_ro2ttgpg7U",
@@ -766,12 +806,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 134-33-7381",
   "short": "Small hill with Otaru port views",
+  "credit": {
+   "by": "wakimasa",
+   "src": "https://commons.wikimedia.org/wiki/File:Otaru_Tengu-yama_ski_resort_View.JPG",
+   "license": "Public domain"
+  },
   "extras": []
  },
  {
   "id": "niseko-view-plaza-51e86a",
   "cat": "shops",
-  "img": "",
+  "img": "img/niseko-view-plaza.jpg",
   "lat": 42.7995427,
   "lng": 140.7025677,
   "url": "https://www.google.com/maps/place/Niseko+View+Plaza+Rest+Area/@42.7995427,140.7025677,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0aae639dd4ee3b:0x671f5f18c2db8c74!8m2!3d42.7995427!4d140.7025677!16s%2Fg%2F121xkgf8",
@@ -784,6 +829,11 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 136-43-2051",
   "short": "Local produce and souvenirs",
+  "credit": {
+   "by": "Oga",
+   "src": "https://commons.wikimedia.org/wiki/File:NisekoViewPlaza-and-Yotei.JPG",
+   "license": "CC BY-SA 3.0"
+  },
   "extras": []
  },
  {
@@ -843,7 +893,7 @@ window.PLACES = [
  {
   "id": "nikka-yoichi-distillery-c09c0c",
   "cat": "shops",
-  "img": "",
+  "img": "img/nikka-yoichi-distillery.jpg",
   "lat": 43.1868327,
   "lng": 140.7912896,
   "url": "https://www.google.com/maps/place/Nikka+Whisky+Yoichi+Distillery/@43.1868327,140.7912896,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0ae59054edfb5b:0x4791ec9eb732c8aa!8m2!3d43.1868327!4d140.7912896!16s%2Fm%2F010pg1gp",
@@ -856,12 +906,17 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 135-23-3131",
   "short": "Whisky distillery and shop",
+  "credit": {
+   "by": "663highland",
+   "src": "https://commons.wikimedia.org/wiki/File:130823Nikka_Wisky_Yoichi_Distillery_Hokkaido_Japan01s3.jpg",
+   "license": "CC BY 2.5"
+  },
   "extras": []
  },
  {
   "id": "kitaichi-glass-4d0d00",
   "cat": "shops",
-  "img": "",
+  "img": "img/kitaichi-glass.jpg",
   "lat": 43.1922675,
   "lng": 141.007334,
   "url": "https://www.google.com/maps/place/Kitaichi+Glass+III/@43.1922675,141.007334,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0ae05a9dc3ffff:0x9fde1cdddbdce4ae!8m2!3d43.1922675!4d141.007334!16s%2Fg%2F11cly76ttb",
@@ -874,6 +929,11 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 134-33-1993",
   "short": "Otaru glass and lamp-lit hall",
+  "credit": {
+   "by": "欅",
+   "src": "https://commons.wikimedia.org/wiki/File:Kitaichi_glass.JPG",
+   "license": "CC BY-SA 3.0"
+  },
   "extras": []
  },
  {
