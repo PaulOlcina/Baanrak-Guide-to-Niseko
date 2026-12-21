@@ -384,3 +384,8 @@ html.big .go .dot,html.big .rowp.first .dot{box-shadow:none;background:none;colo
 .erow.grp>.ic{color:var(--lamp)}
 .rowp small.tg{margin:2px 0 3px}
 .rowp small.tg .tag,.rowp small.tg .new{display:inline-block;vertical-align:middle}
+
+/* photo credits */
+.cr{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--mist);overflow-wrap:anywhere}
+.cr b{color:var(--snow)}
+.cr a{color:var(--lamp);text-decoration:underline}

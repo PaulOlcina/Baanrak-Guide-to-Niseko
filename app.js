@@ -124,14 +124,30 @@ function hourNow() {
   if (Q.get("t")) return +Q.get("t");
   try { return +new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Tokyo" }).format(new Date()) % 24; } catch (e) { return new Date().getHours(); }
 }
+const DAY3 = "Sun|Mon|Tue|Wed|Thu|Fri|Sat", DAYS = DAY3.split("|");
+function dayNow() {
+  if (Q.get("d")) return DAYS.indexOf(Q.get("d"));
+  try { return DAYS.indexOf(new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "Asia/Tokyo" }).format(new Date())); } catch (e) { return new Date().getDay(); }
+}
+// Reads the hours line. False only when it clearly says the place is shut today or outside this time window.
+function fits(p, win) {
+  const s = p.hours || ""; if (!s || !win) return true;
+  if (/^temporarily closed/i.test(s)) return false;
+  const c = s.match(new RegExp("closed ((?:" + DAY3 + ")(?:(?: to | and |, )(?:" + DAY3 + "))*)"));
+  if (c) { const d = c[1].match(new RegExp(DAY3, "g")).map(x => DAYS.indexOf(x)); let off = d;
+    if (c[1].includes(" to ") && d.length === 2) { off = []; for (let i = d[0]; off.length < 7; i = (i + 1) % 7) { off.push(i); if (i === d[1]) break; } }
+    if (off.includes(dayNow())) return false; }
+  const r = [...s.matchAll(/(\d{1,2}):(\d\d) to (\d{1,2}):(\d\d)/g)].map(m => [+m[1] + m[2] / 60, +m[3] + m[4] / 60]);
+  return !r.length || r.some(x => x[0] < win[1] && x[1] > win[0]);
+}
 function moment(h, all) {
   const n = c => all.filter(p => p.cat === c).length;
   const lift = ["Lift status", "live, 4 resorts", LIFT, "snow"], map = ["Trail map", "United, 2015-16", "#map-annupuri", "map"];
   const eat = ["See all " + n("eat"), "restaurants", "#eat", "eat"];
   if (h >= 5 && h < 10) return { title: "Ski this morning", cat: "ski", quick: [lift, map] };
-  if (h >= 10 && h < 14) return { title: "Lunch nearby", cat: "eat", quick: [eat, map] };
-  if (h >= 14 && h < 17) return { title: "Onsen this afternoon", cat: "onsen", quick: [["Dinner ideas", count(n("eat"), "eat"), "#eat", "eat"], ["Groceries", count(n("shops"), "shops"), "#shops", "shops"]] };
-  if (h >= 17 && h < 22) return { title: "Dinner tonight", cat: "eat", quick: [eat, ["Onsen after", count(n("onsen"), "onsen") + " nearby", "#onsen", "onsen"]] };
+  if (h >= 10 && h < 14) return { title: "Lunch nearby", cat: "eat", skip: ["Sweets"], win: [11.5, 14], quick: [eat, map] };
+  if (h >= 14 && h < 17) return { title: "Onsen this afternoon", cat: "onsen", win: [14.5, 16.5], quick: [["Dinner ideas", count(n("eat"), "eat"), "#eat", "eat"], ["Groceries", count(n("shops"), "shops"), "#shops", "shops"]] };
+  if (h >= 17 && h < 22) return { title: "Dinner tonight", cat: "eat", skip: ["Sweets", "Cafe", "Bakery"], win: [18, 20.5], quick: [eat, ["Onsen after", count(n("onsen"), "onsen") + " nearby", "#onsen", "onsen"]] };
   return { title: "Plan tomorrow", cat: "ski", quick: [lift, map] };
 }
 function scene(h) {
@@ -172,7 +188,8 @@ function loadWx() {
 }
 function home() {
   const all = places(), h = hourNow(), m = moment(h, all), mine = saved(), ski = m.cat === "ski";
-  const list = byNear(all.filter(p => p.cat === m.cat)).slice(0, ski ? 6 : 3);
+  const cands = byNear(all.filter(p => p.cat === m.cat && !(m.skip || []).includes(p.type))), open = cands.filter(p => fits(p, m.win));     // no cake shops under "Dinner tonight", nothing that is shut tonight
+  const list = (open.length >= 3 ? open : open.concat(cands.filter(p => !open.includes(p)))).slice(0, ski ? 6 : 3);
   const quick = `<div class="quick">${m.quick.map((q, i) => `<a class="bigb${i ? "" : " fill"}" href="${q[2]}"${q[2][0] === "#" ? "" : ' target="_blank" rel="noopener"'}>${ic(q[3])}<span>${q[0]}<small>${q[1]}</small></span></a>`).join("")}</div>`;
   const fresh = all.filter(p => p.isNew), keep = byNear(all.filter(p => mine.includes(p.id))).slice(0, 3);
   const rest = byNear(all.filter(p => p.lat != null && !list.includes(p)));
@@ -190,7 +207,7 @@ function home() {
   ${need}
   ${nearby.length ? `<div class="strip" id="nearby"><h3>Nearby</h3><p class="sub">The closest places of every kind.</p>${nearTools()}<div class="rows">${nearby.map(p => row(p, false, true)).join("")}</div></div>` : ""}
   ${ski ? "" : wx}
-  <div class="foot"><a class="hostlink" href="#host">${ic("key", "s")}Host login</a></div>`;
+  <div class="foot"><a class="hostlink" href="#host">${ic("key", "s")}Host login</a>${all.some(p => p.credit) ? `<a class="hostlink" href="#credits">Photo credits</a>` : ""}</div>`;
 }
 
 /* ---------- lists ---------- */
@@ -226,6 +243,12 @@ function search() {
   const tries = `<div class="strip"><h3>Common searches</h3><div class="chips">${["Supermarket", "Liquor", "Ski rental", "Ramen", "Soba", "Cafe"].map(t => `<button class="chip" data-act="sugg" data-v="${t}">${t}</button>`).join("")}</div></div>`;
   return `<div class="head"><h1>Search</h1><span>${list.length} ${list.length === 1 ? "match" : "matches"} for "${esc(S.q.trim())}"</span></div>
   ${list.map(p => card(p)).join("") || `<div class="empty"><b>Nothing matches</b><span>Try a food, a place name or a category.</span></div>`}${list.length ? "" : tries}`;
+}
+function creditsPage() {
+  const list = places().filter(p => p.credit && p.img).sort((a, b) => a.name.localeCompare(b.name));
+  return `<a class="back" href="#home">${ic("back", "s")}Back to the guide</a><h1 class="h">Photo credits</h1>
+  <p class="sub">The photos listed here come from Wikimedia Commons. They were resized and cropped to fit.</p>
+  ${list.map(p => { const c = p.credit, ok = /^https:\/\//.test(c.src || ""); return `<p class="cr"><b>${esc(p.name)}</b><br>Photo: ${esc(c.by || "Unknown author")}, ${esc(c.license || "")}.${ok ? ` <a href="${esc(c.src)}" target="_blank" rel="noopener">Source</a>` : ""}</p>`; }).join("")}`;
 }
 function mapPage(id) {
   const p = places().find(x => x.id === id), x = p && (p.extras || []).find(e => e.map);
@@ -278,7 +301,8 @@ function draft() {
   const keepPos = g.lat == null && o.url === f.url.trim();       // a short link has no position: keep the one already saved
   return Object.assign({}, o, { id: S.editing || "draft", cat: f.cat, type: f.type.trim(), name: f.name.trim(), url: f.url.trim(), desc,
     short: o.short && o.desc === desc ? o.short : desc.split(/(?<=[.!?])\s/)[0].slice(0, 48), know: f.know.trim(), hours: f.hours.trim(), phone: f.phone.trim(),
-    img: f.img, lat: keepPos ? o.lat : g.lat, lng: keepPos ? o.lng : g.lng, pick: f.pick, isNew: !!f.isNew, extras: f.keepExtras || extras });
+    img: f.img, lat: keepPos ? o.lat : g.lat, lng: keepPos ? o.lng : g.lng, pick: f.pick, isNew: !!f.isNew, extras: f.keepExtras || extras,
+    credit: o.credit && o.img === f.img ? o.credit : undefined });        // a new photo drops the old photo's credit
 }
 const readyMsg = () => S.editing ? "Ready to save." : S.form.isNew ? "Ready. Guests will see it with a New tag." : "Ready to add.";
 function missing() {
@@ -377,13 +401,14 @@ function body(r) {
   if (CATS[r[0]]) return category(r[0]);
   if (r[0] === "saved") return savedPage();
   if (r[0] === "map") return mapPage(r[1]);
+  if (r[0] === "credits") return creditsPage();
   return home();
 }
 function render() {
   const r = route();
   document.documentElement.classList.toggle("big", !!store.get("big", false));
   if (r[0] === "host") { app.innerHTML = `<main class="host">${S.unlocked ? hostPage() : lockPage()}</main>${toast()}`; return; }
-  const cur = CATS[r[0]] ? r[0] : r[0] === "map" ? "ski" : r[0] === "saved" ? "" : "home";
+  const cur = CATS[r[0]] ? r[0] : r[0] === "map" ? "ski" : r[0] === "saved" || r[0] === "credits" ? "" : "home";
   app.innerHTML = `<main>${finder()}<div id="body">${body(r)}</div></main>${sill(S.q.trim() ? "" : cur)}${toast()}`;
   if (r[0] === "home" || !r[0]) loadWx();
 }
