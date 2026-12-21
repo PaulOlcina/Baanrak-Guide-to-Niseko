@@ -1,6 +1,6 @@
 // Keeps the guide usable with a weak signal. Pages and scripts: fresh copy first, saved copy if offline.
 // Photos: saved copy first. Change V when you want every phone to drop its saved copies.
-const V = "baanrak-v2-3";
+const V = "baanrak-v2-4";
 const CORE = ["./", "index.html", "app.css", "font.css", "app.js", "places.js", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
