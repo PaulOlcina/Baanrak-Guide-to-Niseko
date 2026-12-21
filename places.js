@@ -993,7 +993,7 @@ window.PLACES = [
  {
   "id": "milk-kobo-845107",
   "cat": "eat",
-  "img": "",
+  "img": "img/milk-kobo.jpg",
   "lat": 42.836771,
   "lng": 140.675442,
   "url": "https://www.google.com/maps/place/Niseko+Takahashi+Dairy+Farm+MILK+KOBO/data=!4m7!3m6!1s0x5f0aafc02faabd3b:0xe1c8bf25a1fd3e08!8m2!3d42.836771!4d140.675442!16s%2Fg%2F1vfn6fxj!19sChIJO72qL8CvCl8RCD79oSW_yOE",
@@ -1006,6 +1006,11 @@ window.PLACES = [
   "isNew": false,
   "phone": "+81 136-44-3734",
   "short": "Cream puffs and soft serve",
+  "credit": {
+   "by": "Niseko Virtual Community",
+   "src": "https://www.flickr.com/photos/53416699@N04/4934844511",
+   "license": "CC BY-SA 2.0"
+  },
   "extras": []
  },
  {
